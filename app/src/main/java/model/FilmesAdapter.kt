@@ -13,6 +13,7 @@ import com.squareup.picasso.Picasso
 class FilmesAdapter(
     private val filmes: List<Filme>,
     private val context: Context,
+    // Função lambda que recebe o filme selecionado
     private val click: (Filme) -> Unit) : RecyclerView.Adapter<FilmesAdapter.FilmesViewHolder>() {
     inner class FilmesViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val filmeNome = itemView.findViewById<TextView>(R.id.filmeNome)

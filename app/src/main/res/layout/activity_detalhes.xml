@@ -10,6 +10,7 @@
         android:id="@+id/dImage"
         android:layout_width="match_parent"
         android:layout_height="300dp"
+        android:layout_marginTop="20dp"
         android:contentDescription="Imagem do filme"/>
 
     <TextView
@@ -34,8 +35,10 @@
 
     <Button
         android:id="@+id/btnVotarFilme"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Votar"/>
+        android:layout_marginTop="40dp"
+        android:text="Votar"
+        android:onClick="votar"/>
 
 </LinearLayout>

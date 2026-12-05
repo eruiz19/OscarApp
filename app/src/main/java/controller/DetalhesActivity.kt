@@ -1,6 +1,7 @@
 package controller
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
@@ -17,6 +18,7 @@ class DetalhesActivity : AppCompatActivity() {
     private lateinit var dNome: TextView
     private lateinit var dGenero: TextView
     private lateinit var btnVotarFilme: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -32,9 +34,9 @@ class DetalhesActivity : AppCompatActivity() {
         val nome = intent.getStringExtra("nome")
         val genero = intent.getStringExtra("genero")
 
-        // Exibe nome e gênero
-        dNome.text = nome
-        dGenero.text = genero
+        // Exibe nome e gênero do Filme
+        dNome.text = "Filme: ${nome}"
+        dGenero.text = "Gênero: ${genero}"
 
         // Carrega a imagem
         if (!foto.isNullOrBlank()) {
@@ -47,6 +49,10 @@ class DetalhesActivity : AppCompatActivity() {
             // Filme sem foto, usa imagem local (Vingadores)
             dImage.setImageResource(R.drawable.vingadores)
         }
+
+    }
+
+    fun votar(view: View) {
 
     }
 }

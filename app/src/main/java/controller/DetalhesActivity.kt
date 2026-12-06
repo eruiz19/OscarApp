@@ -55,7 +55,7 @@ class DetalhesActivity : AppCompatActivity() {
 
     fun votarFilme(view: View) {
 
-        val intent = Intent(this@DetalhesActivity, DiretorActivity::class.java)
+        val intent = Intent(this@DetalhesActivity, AutenticacaoActivity::class.java)
 
         startActivity(intent)
     }

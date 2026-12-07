@@ -1,12 +1,6 @@
 package com.oscarapp.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +24,9 @@ public class Usuario {
     @OneToMany(mappedBy = "usuario")
     private List<Sessao> sessoes = new ArrayList<>();
 
+    @OneToOne(mappedBy = "usuario")
+    private Voto voto;
+
     public Usuario() { 
 
     }
@@ -50,6 +47,10 @@ public class Usuario {
         this.sessoes = sessoes;
     }
 
+    public void setVoto(Voto voto) {
+        this.voto = voto;
+    }
+
     public Long getId() {
         return id;
     }
@@ -64,5 +65,9 @@ public class Usuario {
 
     public List<Sessao> getSessoes() {
         return sessoes;
+    }
+
+    public Voto getVoto() {
+        return voto;
     }
 }

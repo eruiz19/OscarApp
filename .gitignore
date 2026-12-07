@@ -13,3 +13,14 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+
+### Maven ###
+backend/target/
+
+### Environment variables ###
+.env
+.env.*
+
+### IDE ###
+.idea/

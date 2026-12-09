@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F4F6FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp">
+
+        <ImageView
+            android:id="@+id/oscarImage"
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="12dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="Imagem do Trófeu" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="OscarApp"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="#18243B"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bem-vindo à votação do Oscar!"
+            android:textSize="17sp"
+            android:textColor="#555555"
+            android:layout_marginBottom="24dp" />
+
+        <Button
+            android:id="@+id/btnVotarFilme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Votar filme"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnVotarDiretor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Votar diretor"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnConfirmarVoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Confirmar voto"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnConsultarVoto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Consultar meu voto"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnSair"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Sair" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -53,10 +53,30 @@ class DetalhesActivity : AppCompatActivity() {
 
     }
 
+    // Função para escolher um filme
     fun votarFilme(view: View) {
 
-        val intent = Intent(this@DetalhesActivity, AutenticacaoActivity::class.java)
+        val nomeFilme = intent.getStringExtra("nome")
+        val filmeId = intent.getStringExtra("id")
+
+        if (filmeId.isNullOrBlank() || nomeFilme.isNullOrBlank()) {
+            return
+        }
+
+        // Salva o filme selecionado temporalmente
+        val escolhido = getSharedPreferences("OscarApp", MODE_PRIVATE)
+
+        escolhido.edit()
+            .putString("filmeVotoPendente", filmeId)
+            .putString("nomeFilmeVotoPendente", nomeFilme)
+            .apply()
+
+        val intent = Intent(this@DetalhesActivity, MenuActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
 
         startActivity(intent)
+
+        finish()
     }
 }

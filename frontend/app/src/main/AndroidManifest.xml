@@ -16,6 +16,10 @@
         android:usesCleartextTraffic="true">
         <activity
             android:name="controller.MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="controller.AutenticacaoActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -33,7 +37,15 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name="controller.AutenticacaoActivity"
+            android:name="controller.MenuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="controller.ConfirmarVotoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="controller.ConsultarVotoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

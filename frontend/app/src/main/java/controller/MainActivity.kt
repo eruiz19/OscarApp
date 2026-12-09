@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.oscarapp.R
+import data.api.BackendClient
 import data.api.FilmeApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -73,6 +74,7 @@ class MainActivity : AppCompatActivity() {
                     // Cuando clica num item abre a tela de detalhes
                     val intent = Intent(this@MainActivity, DetalhesActivity::class.java)
 
+                    intent.putExtra("id", Filme.id)
                     intent.putExtra("nome", Filme.nome)
                     intent.putExtra("genero", Filme.genero)
                     intent.putExtra("foto", Filme.foto)

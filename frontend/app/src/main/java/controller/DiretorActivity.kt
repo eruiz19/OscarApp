@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -71,6 +72,7 @@ class DiretorActivity : AppCompatActivity() {
                     for (diretor in diretores) {
                         val rbDiretor = RadioButton(this@DiretorActivity)
                         rbDiretor.text = diretor.nome
+                        rbDiretor.tag = diretor.id // Permite recuperar o id do Diretor quando é selecionado
 
                         rgVoto.addView(rbDiretor)
                     }
@@ -95,5 +97,46 @@ class DiretorActivity : AppCompatActivity() {
         progressBar.visibility = View.GONE
         rgVoto.visibility = View.VISIBLE
         btnVotarDiretor.visibility = View.VISIBLE
+    }
+
+    fun votarDiretor(view: View) {
+
+        val idSelecionado = rgVoto.checkedRadioButtonId
+
+        if (idSelecionado == -1) {
+            Toast.makeText(
+                this@DiretorActivity,
+                "Selecione um diretor primeiro",
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+
+        val diretorSelecionado =
+            findViewById<RadioButton>(idSelecionado)
+
+        val diretorId = diretorSelecionado.tag as? String
+        val nomeDiretor = diretorSelecionado.text.toString()
+
+        if (diretorId.isNullOrBlank()) {
+            return
+        }
+
+        val escolhido = getSharedPreferences("OscarApp", MODE_PRIVATE)
+
+        escolhido.edit()
+            .putString("diretorVotoPendente", diretorId)
+            .putString("nomeDiretorVotoPendente", nomeDiretor)
+            .apply()
+
+        Log.d("OscarApp", "Diretor selecionado: $nomeDiretor")
+        Log.d("OscarApp", "ID do diretor: $diretorId")
+
+        val intent = Intent(this@DiretorActivity, MenuActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                Intent.FLAG_ACTIVITY_SINGLE_TOP
+
+        startActivity(intent)
+        finish()
     }
 }
